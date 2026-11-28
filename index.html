@@ -211,10 +211,10 @@
 
 <script>
     // =========================================================
-    // INCOLLA QUI I TUOI DUE CODICI DI JSONBIN.IO
+    // INCOLLA QUI L'URL DEL TUO REALTIME DATABASE DI FIREBASE
+    // (Senza barra finale, es: "https://firebasedatabase.app")
     // =========================================================
-    const BIN_ID = "6b0b3ad975de94618d32693d";
-    const API_KEY = "$2a$10$ofcMbAzogpxOhhI1yxrUueQtB1vL3VK28leCko8wG2C3esmQlfzkG";
+    const FIREBASE_URL = "https://console.firebase.google.com/project/bitty-cac3f/database/bitty-cac3f-default-rtdb/data/~2F?fb_gclid=CjwKCAiAlKrYBhBuEiwA4o3xo3B4XBrtT0azwXwUXckdSGzzgsVS6JoFXhRrmKFFrhHyqzOp6VygdxoCR-AQAvD_BwE";
     // =========================================================
 
     const bittyPops = [
@@ -241,20 +241,21 @@
     let currentFilter = 'all';
     const syncBadge = document.getElementById('syncStatus');
 
+    // Rimuove eventuale barra finale dall'URL inserito
+    const cleanUrl = FIREBASE_URL.replace(/\/$/, "");
+
     async function loadFromCloud() {
-        if (BIN_ID === "INCOLLA_QUI_IL_TUO_BIN_ID") {
-            syncBadge.textContent = "⚠️ Inserisci BIN_ID e API_KEY per sincronizzare";
+        if (cleanUrl === "INCOLLA_QUI_IL_TUO_LINK_FIREBASE") {
+            syncBadge.textContent = "⚠️ Inserisci l'URL di Firebase nel codice";
             return;
         }
         try {
             syncBadge.textContent = "⏳ Aggiornamento dal cloud...";
-            const res = await fetch(`https://jsonbin.io{BIN_ID}/latest`, {
-                headers: { "X-Master-Key": API_KEY }
-            });
+            const res = await fetch(`${cleanUrl}/collezione.json`);
             if (res.ok) {
                 const data = await res.json();
-                if (data.record && !data.record.init && Object.keys(data.record).length > 0) {
-                    popStatuses = data.record;
+                if (data && Object.keys(data).length > 0) {
+                    popStatuses = data;
                     localStorage.setItem('bittyPopStatuses', JSON.stringify(popStatuses));
                 } else if (Object.keys(popStatuses).length > 0) {
                     await saveToCloud();
@@ -262,7 +263,7 @@
                 render();
                 syncBadge.textContent = "☁️ Sincronizzato";
             } else {
-                syncBadge.textContent = "❌ Errore: " + res.status;
+                syncBadge.textContent = "❌ Errore database: " + res.status;
             }
         } catch (err) {
             syncBadge.textContent = "📴 Errore rete: " + err.message;
@@ -271,23 +272,19 @@
 
     async function saveToCloud() {
         localStorage.setItem('bittyPopStatuses', JSON.stringify(popStatuses));
-        if (BIN_ID === "INCOLLA_QUI_IL_TUO_BIN_ID") return;
+        if (cleanUrl === "INCOLLA_QUI_IL_TUO_LINK_FIREBASE") return;
 
         try {
             syncBadge.textContent = "⏳ Salvataggio nel cloud...";
-            const payload = Object.keys(popStatuses).length > 0 ? popStatuses : { init: true };
-            const res = await fetch(`https://jsonbin.io{BIN_ID}`, {
+            const res = await fetch(`${cleanUrl}/collezione.json`, {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "X-Master-Key": API_KEY
-                },
-                body: JSON.stringify(payload)
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(popStatuses)
             });
             if (res.ok) {
                 syncBadge.textContent = "☁️ Sincronizzato";
             } else {
-                syncBadge.textContent = "⚠️ Errore salvataggio cloud";
+                syncBadge.textContent = "⚠️ Errore salvataggio: " + res.status;
             }
         } catch (err) {
             syncBadge.textContent = "📴 Salvato solo sul dispositivo";
