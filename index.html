@@ -253,7 +253,7 @@
 </div>
 
 <script>
-    const FIREBASE_URL = "https://firebasedatabase.app";
+    const FIREBASE_URL = "https://bitty-cac3f-default-rtdb.europe-west1.firebasedatabase.app";
 
     // Archivio delle tre collezioni con colori coordinati
     const collections = {
@@ -263,23 +263,24 @@
             localKey: "bittyPopStatuses",
             theme: { bg: "#C4B2D4", main: "#6a1b9a", light: "#9c27b0", pill: "#ece4f5" },
             items: [
-                { id: 1, name: "Tiana", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 2, name: "Mulan", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 3, name: "Ariel", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 4, name: "Peasant Belle", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 5, name: "Pocahontas", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 6, name: "Jasmine", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 7, name: "Cinderella", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 8, name: "Snow White", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 9, name: "Aurora", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 10, name: "Rapunzel", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 11, name: "Merida", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 12, name: "Moana", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://media-amazon.com" },
-                { id: 13, name: "Coronation Anna", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://media-amazon.com" },
-                { id: 14, name: "Ariel", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://media-amazon.com" },
-                { id: 15, name: "Belle", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://media-amazon.com" },
-                { id: 16, name: "Coronation Elsa", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://media-amazon.com" }
-            ]
+        { id: 1, name: "Tiana", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/719TbetJxXL._AC_SL1500_.jpg" },
+        { id: 2, name: "Mulan", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71qKY6rZVAL._AC_SL1500_.jpg" },
+        { id: 3, name: "Ariel", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/719V+OrYGBL._AC_SX522_.jpg" },
+        { id: 4, name: "Peasant Belle", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71aJd7QmHHL._AC_SL1500_.jpg" },
+        { id: 5, name: "Pocahontas", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71KdfUAv0gL._AC_SL1500_.jpg" },
+        { id: 6, name: "Jasmine", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71osmoT7F7L._AC_SL1500_.jpg" },
+        { id: 7, name: "Cinderella", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71AIUnb4asL._AC_SL1500_.jpg" },
+        { id: 8, name: "Snow White", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71AJex6ZMQL._AC_SL1500_.jpg" },
+        { id: 9, name: "Aurora", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71sPhP88voL._AC_SL1500_.jpg" },
+        { id: 10, name: "Rapunzel", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71zqYdlJmAL._AC_SL1500_.jpg" },
+        { id: 11, name: "Merida", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71IDnI0cMOL._AC_SL1500_.jpg" },
+        { id: 12, name: "Moana", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71qtbB9JcgL._AC_SL1500_.jpg" },
+        { id: 13, name: "Coronation Anna", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://m.media-amazon.com/images/I/71BymwIDPcL._AC_SL1500_.jpg" },
+        { id: 14, name: "Ariel", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://m.media-amazon.com/images/I/713L+ue83aL._AC_SL1500_.jpg" },
+        { id: 15, name: "Belle", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://m.media-amazon.com/images/I/714d88qJ4xL._AC_SL1500_.jpg" },
+        { id: 16, name: "Coronation Elsa", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://m.media-amazon.com/images/I/71U1CXZn0yL._AC_SL1500_.jpg" }
+   
+    ]
         },
         toystory: {
             title: "Funko Bitty Pop! Toy Story Checklist",
