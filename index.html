@@ -262,10 +262,10 @@
                 render();
                 syncBadge.textContent = "☁️ Sincronizzato";
             } else {
-                syncBadge.textContent = "❌ Errore chiavi cloud";
+                syncBadge.textContent = "❌ Errore: " + res.status;
             }
         } catch (err) {
-            syncBadge.textContent = "📴 Modalità Offline (salvato in locale)";
+            syncBadge.textContent = "📴 Errore rete: " + err.message;
         }
     }
 
