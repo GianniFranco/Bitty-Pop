@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funko Bitty Pop! Disney Princess Checklist</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiM2YTFiOWEiLz48cGF0aCBkPSJNMTYgNDJoMzJsNC0yMC0xMCA4LTEwLTEyLTEwIDEyLTEwLTh6IiBmaWxsPSIjZmZkNzAwIi8+PC9zdmc+">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #C4B2D4;
+            color: #1c1e21;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .sync-status {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: #f3e5f5;
+            color: #6a1b9a;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 1.6rem;
+            color: #6a1b9a;
+        }
+        .subtitle {
+            color: #65676b;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        .progress-wrapper {
+            background: #e9ecef;
+            border-radius: 20px;
+            height: 24px;
+            overflow: hidden;
+            position: relative;
+            margin: 15px 0;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #6a1b9a, #9c27b0);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #1c1e21;
+            text-shadow: 0 0 4px rgba(255,255,255,0.8);
+        }
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            border: none;
+            background: #ece4f5;
+            color: #1c1e21;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .filter-btn.active {
+            background: #6a1b9a;
+            color: white;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.2s, background-color 0.2s;
+            user-select: none;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        .card.owned {
+            border-color: #28a745;
+            background-color: #f4fbf6;
+        }
+        .card.ordered {
+            border-color: #f59f00;
+            background-color: #fffdf0;
+        }
+        .pop-img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            margin: 8px auto;
+            display: block;
+            border-radius: 8px;
+        }
+        .no-img-box {
+            width: 85px;
+            height: 85px;
+            margin: 8px auto;
+            border-radius: 8px;
+            background: #f5f0fa;
+            border: 1px dashed #b39ddb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #7e57c2;
+        }
+        .rarity {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: #eee;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .rarity.chase {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .name {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .series {
+            font-size: 0.8rem;
+            color: #65676b;
+            margin-bottom: 12px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background: #e0e0e0;
+            color: #555;
+        }
+        .card.owned .status-badge {
+            background: #28a745;
+            color: white;
+        }
+        .card.ordered .status-badge {
+            background: #f59f00;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="sync-status" id="syncStatus">⏳ Connessione al cloud...</div>
+        <h1>Funko Bitty Pop! Disney Princess Checklist</h1>
+        <div class="subtitle">Clicca su un personaggio per cambiare stato: Mancante → Ordinato → Preso</div>
+       
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text" id="progressText">0 / 0 (0%)</div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="setFilter('all', this)">Tutti</button>
+            <button class="filter-btn" onclick="setFilter('owned', this)">Presi</button>
+            <button class="filter-btn" onclick="setFilter('ordered', this)">Ordinati</button>
+            <button class="filter-btn" onclick="setFilter('missing', this)">Mancanti</button>
+        </div>
+    </header>
+
+    <div class="grid" id="collectionGrid"></div>
+</div>
+
+<script>
+    // =========================================================
+    // INCOLLA QUI I TUOI DUE CODICI DI JSONBIN.IO
+    // =========================================================
+    const BIN_ID = "6b0b3ad975de94618d32693d";
+    const API_KEY = "$2a$10$/OHqSqzh5y8mKzuVt4InIeH12n3F8iTia2jeMUsgTBYoxcEYBcr7S";
+    // =========================================================
+
+    const bittyPops = [
+        { id: 1, name: "Tiana", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/719TbetJxXL._AC_SL1500_.jpg" },
+        { id: 2, name: "Mulan", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71qKY6rZVAL._AC_SL1500_.jpg" },
+        { id: 3, name: "Ariel", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/719V+OrYGBL._AC_SX522_.jpg" },
+        { id: 4, name: "Peasant Belle", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71aJd7QmHHL._AC_SL1500_.jpg" },
+        { id: 5, name: "Pocahontas", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71KdfUAv0gL._AC_SL1500_.jpg" },
+        { id: 6, name: "Jasmine", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71osmoT7F7L._AC_SL1500_.jpg" },
+        { id: 7, name: "Cinderella", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71AIUnb4asL._AC_SL1500_.jpg" },
+        { id: 8, name: "Snow White", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71AJex6ZMQL._AC_SL1500_.jpg" },
+        { id: 9, name: "Aurora", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71sPhP88voL._AC_SL1500_.jpg" },
+        { id: 10, name: "Rapunzel", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71zqYdlJmAL._AC_SL1500_.jpg" },
+        { id: 11, name: "Merida", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71IDnI0cMOL._AC_SL1500_.jpg" },
+        { id: 12, name: "Moana", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71qtbB9JcgL._AC_SL1500_.jpg" },
+        { id: 13, name: "Coronation Anna", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://m.media-amazon.com/images/I/71BymwIDPcL._AC_SL1500_.jpg" },
+        { id: 14, name: "Ariel", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://m.media-amazon.com/images/I/713L+ue83aL._AC_SL1500_.jpg" },
+        { id: 15, name: "Belle", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://m.media-amazon.com/images/I/714d88qJ4xL._AC_SL1500_.jpg" },
+        { id: 16, name: "Coronation Elsa", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://m.media-amazon.com/images/I/71U1CXZn0yL._AC_SL1500_.jpg" }
+   
+    ];
+
+    let popStatuses = JSON.parse(localStorage.getItem('bittyPopStatuses')) || {};
+    let currentFilter = 'all';
+    const syncBadge = document.getElementById('syncStatus');
+
+    async function loadFromCloud() {
+        if (BIN_ID === "INCOLLA_QUI_IL_TUO_BIN_ID") {
+            syncBadge.textContent = "⚠️ Inserisci BIN_ID e API_KEY per sincronizzare";
+            return;
+        }
+        try {
+            syncBadge.textContent = "⏳ Aggiornamento dal cloud...";
+            const res = await fetch(`https://jsonbin.io{BIN_ID}/latest`, {
+                headers: { "X-Master-Key": API_KEY }
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.record && !data.record.init && Object.keys(data.record).length > 0) {
+                    popStatuses = data.record;
+                    localStorage.setItem('bittyPopStatuses', JSON.stringify(popStatuses));
+                } else if (Object.keys(popStatuses).length > 0) {
+                    await saveToCloud();
+                }
+                render();
+                syncBadge.textContent = "☁️ Sincronizzato";
+            } else {
+                syncBadge.textContent = "❌ Errore chiavi cloud";
+            }
+        } catch (err) {
+            syncBadge.textContent = "📴 Modalità Offline (salvato in locale)";
+        }
+    }
+
+    async function saveToCloud() {
+        localStorage.setItem('bittyPopStatuses', JSON.stringify(popStatuses));
+        if (BIN_ID === "INCOLLA_QUI_IL_TUO_BIN_ID") return;
+
+        try {
+            syncBadge.textContent = "⏳ Salvataggio nel cloud...";
+            const payload = Object.keys(popStatuses).length > 0 ? popStatuses : { init: true };
+            const res = await fetch(`https://jsonbin.io{BIN_ID}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Master-Key": API_KEY
+                },
+                body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+                syncBadge.textContent = "☁️ Sincronizzato";
+            } else {
+                syncBadge.textContent = "⚠️ Errore salvataggio cloud";
+            }
+        } catch (err) {
+            syncBadge.textContent = "📴 Salvato solo sul dispositivo";
+        }
+    }
+
+    function cycleStatus(id) {
+        const current = popStatuses[id] || 'missing';
+        if (current === 'missing') {
+            popStatuses[id] = 'ordered';
+        } else if (current === 'ordered') {
+            popStatuses[id] = 'owned';
+        } else {
+            delete popStatuses[id];
+        }
+        render();
+        saveToCloud();
+    }
+
+    function setFilter(filter, btn) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+    }
+
+    function render() {
+        const grid = document.getElementById('collectionGrid');
+        grid.innerHTML = '';
+
+        const filtered = bittyPops.filter(pop => {
+            const status = popStatuses[pop.id] || 'missing';
+            if (currentFilter === 'owned') return status === 'owned';
+            if (currentFilter === 'ordered') return status === 'ordered';
+            if (currentFilter === 'missing') return status === 'missing';
+            return true;
+        });
+
+        filtered.forEach(pop => {
+            const status = popStatuses[pop.id] || 'missing';
+            const isSpecial = pop.rarity !== 'Comune';
+           
+            let badgeText = 'Mancante';
+            if (status === 'ordered') badgeText = 'Ordinato';
+            if (status === 'owned') badgeText = '✓ Preso';
+
+            const imgHtml = pop.image 
+                ? `<img src="${pop.image}" alt="${pop.name}" class="pop-img">`
+                : `<div class="no-img-box">No Foto</div>`;
+
+            const card = document.createElement('div');
+            card.className = `card ${status}`;
+            card.onclick = () => cycleStatus(pop.id);
+           
+            card.innerHTML = `
+                <div class="rarity ${isSpecial ? 'chase' : ''}">${pop.rarity}</div>
+                ${imgHtml}
+                <div class="name">${pop.name}</div>
+                <div class="series">${pop.series}</div>
+                <div class="status-badge">${badgeText}</div>
+            `;
+            grid.appendChild(card);
+        });
+
+        const total = bittyPops.length;
+        const ownedCount = Object.values(popStatuses).filter(s => s === 'owned').length;
+        const orderedCount = Object.values(popStatuses).filter(s => s === 'ordered').length;
+        const pct = total === 0 ? 0 : Math.round((ownedCount / total) * 100);
+       
+        document.getElementById('progressBar').style.width = pct + '%';
+        const orderedText = orderedCount > 0 ? ` • ${orderedCount} in arrivo` : '';
+        document.getElementById('progressText').textContent = `${ownedCount} / ${total} (${pct}%)${orderedText}`;
+    }
+
+    render();
+    loadFromCloud();
+</script>
+</body>
+</html>
+
