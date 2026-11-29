@@ -426,7 +426,7 @@
 
         macroCategories[currentMacro].forEach(sub => {
             const btn = document.createElement('button');
-            btn.className = tab-btn ${sub.key === currentCollectionKey ? 'active' : ''};
+            btn.className = 'tab-btn ' + (sub.key === currentCollectionKey ? 'active' : '');
             btn.textContent = sub.label;
             btn.onclick = () => switchCollection(sub.key, btn);
             container.appendChild(btn);
