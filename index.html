@@ -440,7 +440,7 @@
         btn.classList.add('active');
 
         // Seleziona automaticamente la prima sottocategoria della macro scelta
-        const firstSubKey = macroCategories[macroKey][0].key;
+        const firstSubKey = macroCategories[macroKey].at(0).key;
         currentCollectionKey = firstSubKey;
         renderSubTabs();
 
