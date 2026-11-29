@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Funko Bitty Pop! Checklist</title>
+    <title>Collezione Bitty Pop! & Mini Brands</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiM2YTFiOWEiLz48cGF0aCBkPSJNMTYgNDJoMzJsNC0yMC0xMCA4LTEwLTEyLTEwIDEyLTEwLTh6IiBmaWxsPSIjZmZkNzAwIi8+PC9zdmc+">
     <style>
         :root {
@@ -27,25 +27,54 @@
             max-width: 900px;
             margin: 0 auto;
         }
-        /* Selettore Schede Collezioni */
+        /* Barra Macro-Categorie (Livello 1) */
+        .macro-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .macro-btn {
+            border: none;
+            background: rgba(255, 255, 255, 0.55);
+            color: #1c1e21;
+            padding: 12px 24px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.3px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .macro-btn:hover {
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .macro-btn.active {
+            background: #1c1e21;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        /* Barra Sottocategorie (Livello 2) */
         .collection-tabs {
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             flex-wrap: wrap;
         }
         .tab-btn {
             border: 2px solid var(--accent-main);
             background: rgba(255, 255, 255, 0.85);
             color: var(--accent-main);
-            padding: 10px 18px;
-            border-radius: 14px;
+            padding: 8px 16px;
+            border-radius: 12px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: all 0.2s;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
         }
         .tab-btn:hover {
             background: #ffffff;
@@ -224,12 +253,14 @@
 <body>
 
 <div class="container">
-    <!-- Pulsanti per cambiare collezione -->
-    <div class="collection-tabs">
-        <button class="tab-btn active" onclick="switchCollection('princess', this)">👑 Disney Princess</button>
-        <button class="tab-btn" onclick="switchCollection('toystory', this)">🚀 Toy Story</button>
-        <button class="tab-btn" onclick="switchCollection('pixar', this)">💡 Pixar</button>
+    <!-- Livello 1: Macro-Categorie -->
+    <div class="macro-tabs">
+        <button class="macro-btn active" onclick="switchMacro('bittypop', this)">📦 Bitty Pop!</button>
+        <button class="macro-btn" onclick="switchMacro('minibrands', this)">🛍️ Mini Brands</button>
     </div>
+
+    <!-- Livello 2: Sottocategorie (si aggiorna automaticamente) -->
+    <div class="collection-tabs" id="subTabsContainer"></div>
 
     <header>
         <div class="sync-status" id="syncStatus">⏳ Connessione al cloud...</div>
@@ -253,9 +284,22 @@
 </div>
 
 <script>
-    const FIREBASE_URL = "https://bitty-cac3f-default-rtdb.europe-west1.firebasedatabase.app";
+    const FIREBASE_URL = "https://firebasedatabase.app";
 
-    // Archivio delle tre collezioni con colori coordinati
+    // Definizione delle Macro-Categorie e delle relative sottocategorie
+    const macroCategories = {
+        bittypop: [
+            { key: "princess", label: "👑 Disney Princess" },
+            { key: "toystory", label: "🚀 Toy Story" },
+            { key: "pixar", label: "💡 Pixar" }
+        ],
+        minibrands: [
+            { key: "disney_mb", label: "🏰 Disney" },
+            { key: "pixar_mb", label: "⚽ Pixar" }
+        ]
+    };
+
+    // Archivio delle 5 sottocategorie
     const collections = {
         princess: {
             title: "Funko Bitty Pop! Disney Princess Checklist",
@@ -263,48 +307,46 @@
             localKey: "bittyPopStatuses",
             theme: { bg: "#C4B2D4", main: "#6a1b9a", light: "#9c27b0", pill: "#ece4f5" },
             items: [
-        { id: 1, name: "Tiana", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/719TbetJxXL._AC_SL1500_.jpg" },
-        { id: 2, name: "Mulan", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71qKY6rZVAL._AC_SL1500_.jpg" },
-        { id: 3, name: "Ariel", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/719V+OrYGBL._AC_SX522_.jpg" },
-        { id: 4, name: "Peasant Belle", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71aJd7QmHHL._AC_SL1500_.jpg" },
-        { id: 5, name: "Pocahontas", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71KdfUAv0gL._AC_SL1500_.jpg" },
-        { id: 6, name: "Jasmine", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71osmoT7F7L._AC_SL1500_.jpg" },
-        { id: 7, name: "Cinderella", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71AIUnb4asL._AC_SL1500_.jpg" },
-        { id: 8, name: "Snow White", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71AJex6ZMQL._AC_SL1500_.jpg" },
-        { id: 9, name: "Aurora", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71sPhP88voL._AC_SL1500_.jpg" },
-        { id: 10, name: "Rapunzel", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71zqYdlJmAL._AC_SL1500_.jpg" },
-        { id: 11, name: "Merida", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71IDnI0cMOL._AC_SL1500_.jpg" },
-        { id: 12, name: "Moana", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71qtbB9JcgL._AC_SL1500_.jpg" },
-        { id: 13, name: "Coronation Anna", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://m.media-amazon.com/images/I/71BymwIDPcL._AC_SL1500_.jpg" },
-        { id: 14, name: "Ariel", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://m.media-amazon.com/images/I/713L+ue83aL._AC_SL1500_.jpg" },
-        { id: 15, name: "Belle", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://m.media-amazon.com/images/I/714d88qJ4xL._AC_SL1500_.jpg" },
-        { id: 16, name: "Coronation Elsa", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://m.media-amazon.com/images/I/71U1CXZn0yL._AC_SL1500_.jpg" }
-   
-    ]
+                { id: 1, name: "Tiana", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 2, name: "Mulan", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 3, name: "Ariel", series: "Disney Princess - Series 1", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 4, name: "Peasant Belle", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 5, name: "Pocahontas", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 6, name: "Jasmine", series: "Disney Princess - Series 2", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 7, name: "Cinderella", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 8, name: "Snow White", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 9, name: "Aurora", series: "Disney Princess - Series 3", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 10, name: "Rapunzel", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 11, name: "Merida", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 12, name: "Moana", series: "Disney Princess - Series 4", rarity: "Comune", image: "https://media-amazon.com" },
+                { id: 13, name: "Coronation Anna", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://media-amazon.com" },
+                { id: 14, name: "Ariel", series: "Disney Princess", rarity: "Mystery (1/3)", image: "https://media-amazon.com" },
+                { id: 15, name: "Belle", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://media-amazon.com" },
+                { id: 16, name: "Coronation Elsa", series: "Disney Princess", rarity: "Mystery (1/6)", image: "https://media-amazon.com" }
+            ]
         },
         toystory: {
             title: "Funko Bitty Pop! Toy Story Checklist",
             cloudPath: "toystory",
             localKey: "bittyPopToyStoryStatuses",
-            theme: { bg: "#9CC4E4", main: "#1565c0", light: "#1e88e5", pill: "#e3f0fa" },
+            theme: { bg: "#9CC4E4", main: "#1565c0", light: "#1e88e5", pill: "#dcebf7" },
             items: [
-                { id: 1, name: "Sheriff Woody", series: "Toy Story - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/61zpku8DshL._AC_SL1300_.jpg" },
-                { id: 2, name: "Forky", series: "Toy Story - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/612wgvnX66L._AC_SX569_.jpg" },
-                { id: 3, name: "Gabby Gabby", series: "Toy Story - Series 1", rarity: "Comune", image: "https://m.media-amazon.com/images/I/610TD430zxL._AC_SX569_.jpg" },
-                { id: 4, name: "Hamm", series: "Toy Story - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71-VvJFL9aL._AC_SL1500_.jpg" },
-                { id: 5, name: "Jessie", series: "Toy Story - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71l7TMfrA3L._AC_SX569_.jpg" },
-                { id: 6, name: "Bullseye", series: "Toy Story - Series 2", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71pTZd2wOhL._AC_SL1500_.jpg" },
-                { id: 7, name: "Rex", series: "Toy Story - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/61li3sKr1ML._AC_SL1300_.jpg" },
-                { id: 8, name: "Woody", series: "Toy Story - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71sMhvRa5-L._AC_SX569_.jpg" },
-                { id: 9, name: "Slinky Dog", series: "Toy Story - Series 3", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71cKcbCvMPL._AC_SL1500_.jpg" },
-                { id: 10, name: "Alien", series: "Toy Story - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/715Td997-5L._AC_SL1500_.jpg" },
-                { id: 11, name: "Emperor Zurg", series: "Toy Story - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71pm9pNLhYL._AC_SL1500_.jpg" },
-                { id: 12, name: "Buzz Lightyear", series: "Toy Story - Series 4", rarity: "Comune", image: "https://m.media-amazon.com/images/I/71DIc4Enn3L._AC_SL1500_.jpg" },
-                { id: 13, name: "Ducky", series: "Toy Story", rarity: "Mystery (1/3)", image: "" },
-                { id: 14, name: "Buzz Lightyear", series: "Toy Story", rarity: "Mystery (1/3)", image: "" },
-                { id: 15, name: "Bunny", series: "Toy Story", rarity: "Mystery (1/6)", image: "" },
-                { id: 16, name: "Bo Peep", series: "Toy Story", rarity: "Mystery (1/6)", image: "" },
-                { id: 17, name: "Alien (Glows in the Dark)", series: "Toy Story", rarity: "Arcade", image: "" }
+                { id: 1, name: "Woody", series: "Toy Story - Series 1", rarity: "Comune", image: "" },
+                { id: 2, name: "Bo Peep", series: "Toy Story - Series 1", rarity: "Comune", image: "" },
+                { id: 3, name: "Wheezy", series: "Toy Story - Series 1", rarity: "Comune", image: "" },
+                { id: 4, name: "Buzz Lightyear", series: "Toy Story - Series 2", rarity: "Comune", image: "" },
+                { id: 5, name: "Jessie", series: "Toy Story - Series 2", rarity: "Comune", image: "" },
+                { id: 6, name: "Bullseye", series: "Toy Story - Series 2", rarity: "Comune", image: "" },
+                { id: 7, name: "Rex", series: "Toy Story - Series 3", rarity: "Comune", image: "" },
+                { id: 8, name: "Hamm", series: "Toy Story - Series 3", rarity: "Comune", image: "" },
+                { id: 9, name: "Slinky Dog", series: "Toy Story - Series 3", rarity: "Comune", image: "" },
+                { id: 10, name: "Alien", series: "Toy Story - Series 4", rarity: "Comune", image: "" },
+                { id: 11, name: "Emperor Zurg", series: "Toy Story - Series 4", rarity: "Comune", image: "" },
+                { id: 12, name: "Lotso", series: "Toy Story - Series 4", rarity: "Comune", image: "" },
+                { id: 13, name: "Alien (Metallic)", series: "Toy Story", rarity: "Mystery (1/3)", image: "" },
+                { id: 14, name: "Buzz Lightyear (Flying)", series: "Toy Story", rarity: "Mystery (1/3)", image: "" },
+                { id: 15, name: "Woody (with Kite)", series: "Toy Story", rarity: "Mystery (1/6)", image: "" },
+                { id: 16, name: "Tinny", series: "Toy Story", rarity: "Mystery (1/6)", image: "" }
             ]
         },
         pixar: {
@@ -313,41 +355,90 @@
             localKey: "bittyPopPixarStatuses",
             theme: { bg: "#6284B5", main: "#102a54", light: "#1e4682", pill: "#dce5f2" },
             items: [
-                { id: 1, name: "Buzz Lightyear (XL-01)", series: "Pixar - Series 1", rarity: "Comune", image: "" },
-                { id: 2, name: "Sox", series: "Pixar - Series 1", rarity: "Comune", image: "" },
-                { id: 3, name: "Red Panda Mei", series: "Pixar - Series 1", rarity: "Comune", image: "" },
-                { id: 4, name: "Sulley", series: "Pixar - Series 2", rarity: "Comune", image: "" },
-                { id: 5, name: "Mike Wazowski", series: "Pixar - Series 2", rarity: "Comune", image: "" },
-                { id: 6, name: "Nemo", series: "Pixar - Series 2", rarity: "Comune", image: "" },
-                { id: 7, name: "Carl", series: "Pixar - Series 3", rarity: "Comune", image: "" },
-                { id: 8, name: "Russell", series: "Pixar - Series 3", rarity: "Comune", image: "" },
-                { id: 9, name: "Sadness", series: "Pixar - Series 3", rarity: "Comune", image: "" },
-                { id: 10, name: "Wall-E with Fire Extinguisher", series: "Pixar - Series 4", rarity: "Comune", image: "" },
-                { id: 11, name: "Eve", series: "Pixar - Series 4", rarity: "Comune", image: "" },
-                { id: 12, name: "Remy", series: "Pixar - Series 4", rarity: "Comune", image: "" },
-                { id: 13, name: "Joy", series: "Pixar Series", rarity: "Mystery (1/3)", image: "" },
-                { id: 14, name: "Dory", series: "Pixar Series", rarity: "Mystery (1/3)", image: "" },
-                { id: 15, name: "Alfredo Linguini", series: "Pixar Series", rarity: "Mystery (1/6)", image: "" },
-                { id: 16, name: "Meilin Lee", series: "Pixar Series", rarity: "Mystery (1/6)", image: "" },
-                { id: 17, name: "Dash", series: "Pixar Series", rarity: "Chase Game", image: "" },
-                { id: 18, name: "Woody on Ball", series: "Pixar Series", rarity: "Pixar Ball", image: "" },
-                { id: 19, name: "Luxo on Ball", series: "Pixar Series", rarity: "Pixar Ball", image: "" },
-                { id: 20, name: "Wall-E", series: "Pixar Series", rarity: "Valentine's Day", image: "https://m.media-amazon.com/images/I/61tbKno4JmL._AC_SX679_.jpg" },
-                { id: 21, name: "Eve", series: "Pixar Series", rarity: "Valentine's Day", image: "https://m.media-amazon.com/images/I/618bawyi3kL._AC_SX679_.jpg" }
-                   
+                { id: 1, name: "Personaggio 1", series: "Pixar - Series 1", rarity: "Comune", image: "" },
+                { id: 2, name: "Personaggio 2", series: "Pixar - Series 1", rarity: "Comune", image: "" },
+                { id: 3, name: "Personaggio 3", series: "Pixar - Series 1", rarity: "Comune", image: "" },
+                { id: 4, name: "Personaggio 4", series: "Pixar - Series 2", rarity: "Comune", image: "" },
+                { id: 5, name: "Personaggio 5", series: "Pixar - Series 2", rarity: "Comune", image: "" },
+                { id: 6, name: "Personaggio 6", series: "Pixar - Series 2", rarity: "Comune", image: "" },
+                { id: 7, name: "Personaggio 7", series: "Pixar", rarity: "Mystery (1/3)", image: "" },
+                { id: 8, name: "Personaggio 8", series: "Pixar", rarity: "Mystery (1/6)", image: "" }
+            ]
+        },
+        disney_mb: {
+            title: "Disney Mini Brands Checklist",
+            cloudPath: "minibrands_disney",
+            localKey: "miniBrandsDisneyStatuses",
+            theme: { bg: "#8EAEE0", main: "#0A2463", light: "#1E4D92", pill: "#dce6f7" },
+            items: [
+                { id: 1, name: "Mini Brand 1", series: "Disney Store - Series 1", rarity: "Comune", image: "" },
+                { id: 2, name: "Mini Brand 2", series: "Disney Store - Series 1", rarity: "Comune", image: "" },
+                { id: 3, name: "Mini Brand 3", series: "Disney Store - Series 1", rarity: "Comune", image: "" },
+                { id: 4, name: "Mini Brand 4", series: "Disney Store - Series 2", rarity: "Comune", image: "" },
+                { id: 5, name: "Mini Brand 5", series: "Disney Store - Series 2", rarity: "Comune", image: "" },
+                { id: 6, name: "Mini Brand 6", series: "Disney Store - Series 2", rarity: "Comune", image: "" },
+                { id: 7, name: "Mini Brand Gold 1", series: "Disney Store", rarity: "Gold", image: "" },
+                { id: 8, name: "Mini Brand Ultra Rare", series: "Disney Store", rarity: "Ultra Rare", image: "" }
+            ]
+        },
+        pixar_mb: {
+            title: "Pixar Mini Brands Checklist",
+            cloudPath: "minibrands_pixar",
+            localKey: "miniBrandsPixarStatuses",
+            theme: { bg: "#5B82B8", main: "#0D254C", light: "#1B3F7A", pill: "#d8e3f2" },
+            items: [
+                { id: 1, name: "Pixar Mini 1", series: "Pixar Mini Brands - Series 1", rarity: "Comune", image: "" },
+                { id: 2, name: "Pixar Mini 2", series: "Pixar Mini Brands - Series 1", rarity: "Comune", image: "" },
+                { id: 3, name: "Pixar Mini 3", series: "Pixar Mini Brands - Series 1", rarity: "Comune", image: "" },
+                { id: 4, name: "Pixar Mini 4", series: "Pixar Mini Brands - Series 1", rarity: "Comune", image: "" },
+                { id: 5, name: "Pixar Mini 5", series: "Pixar Mini Brands - Series 1", rarity: "Comune", image: "" },
+                { id: 6, name: "Pixar Mini 6", series: "Pixar Mini Brands - Series 1", rarity: "Comune", image: "" },
+                { id: 7, name: "Pixar Mini Gold", series: "Pixar Mini Brands", rarity: "Gold", image: "" },
+                { id: 8, name: "Pixar Mini Ultra Rare", series: "Pixar Mini Brands", rarity: "Ultra Rare", image: "" }
             ]
         }
     };
+    let currentMacro = 'bittypop';
     let currentCollectionKey = 'princess';
     let popStatuses = JSON.parse(localStorage.getItem(collections.princess.localKey)) || {};
     let currentFilter = 'all';
     const syncBadge = document.getElementById('syncStatus');
     const cleanUrl = FIREBASE_URL.replace(/\/$/, "");
 
+    // Disegna i pulsanti delle sottocategorie in base alla macro-categoria scelta
+    function renderSubTabs() {
+        const container = document.getElementById('subTabsContainer');
+        container.innerHTML = '';
+
+        macroCategories[currentMacro].forEach(sub => {
+            const btn = document.createElement('button');
+            btn.className = tab-btn ${sub.key === currentCollectionKey ? 'active' : ''};
+            btn.textContent = sub.label;
+            btn.onclick = () => switchCollection(sub.key, btn);
+            container.appendChild(btn);
+        });
+    }
+
+    // Cambia la Macro-Categoria (Bitty Pop! vs Mini Brands)
+    function switchMacro(macroKey, btn) {
+        currentMacro = macroKey;
+        document.querySelectorAll('.macro-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Seleziona automaticamente la prima sottocategoria della macro scelta
+        const firstSubKey = macroCategories[macroKey][0].key;
+        currentCollectionKey = firstSubKey;
+        renderSubTabs();
+
+        const firstBtn = document.querySelector('#subTabsContainer .tab-btn');
+        switchCollection(firstSubKey, firstBtn);
+    }
+
+    // Cambia la Sottocategoria attiva
     function switchCollection(key, btn) {
         currentCollectionKey = key;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        document.querySelectorAll('#subTabsContainer .tab-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
 
         const col = collections[key];
         document.getElementById('collectionTitle').textContent = col.title;
@@ -372,7 +463,7 @@
         const col = collections[currentCollectionKey];
         try {
             syncBadge.textContent = "⏳ Aggiornamento dal cloud...";
-            const res = await fetch(`${cleanUrl}/${col.cloudPath}.json`);
+            const res = await fetch(${cleanUrl}/${col.cloudPath}.json);
             if (res.ok) {
                 const data = await res.json();
                 if (data && Object.keys(data).length > 0) {
@@ -397,7 +488,7 @@
 
         try {
             syncBadge.textContent = "⏳ Salvataggio nel cloud...";
-            const res = await fetch(`${cleanUrl}/${col.cloudPath}.json`, {
+            const res = await fetch(${cleanUrl}/${col.cloudPath}.json, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(popStatuses)
@@ -455,20 +546,20 @@
             if (status === 'owned') badgeText = '✓ Preso';
 
             const imgHtml = pop.image 
-                ? `<img src="${pop.image}" alt="${pop.name}" class="pop-img">`
-                : `<div class="no-img-box">No Foto</div>`;
+                ? <img src="${pop.image}" alt="${pop.name}" class="pop-img">
+                : <div class="no-img-box">No Foto</div>;
 
             const card = document.createElement('div');
-            card.className = `card ${status}`;
+            card.className = card ${status};
             card.onclick = () => cycleStatus(pop.id);
            
-            card.innerHTML = `
+            card.innerHTML = 
                 <div class="rarity ${isSpecial ? 'chase' : ''}">${pop.rarity}</div>
                 ${imgHtml}
                 <div class="name">${pop.name}</div>
                 <div class="series">${pop.series}</div>
                 <div class="status-badge">${badgeText}</div>
-            `;
+            ;
             grid.appendChild(card);
         });
 
@@ -478,10 +569,12 @@
         const pct = total === 0 ? 0 : Math.round((ownedCount / total) * 100);
        
         document.getElementById('progressBar').style.width = pct + '%';
-        const orderedText = orderedCount > 0 ? ` • ${orderedCount} in arrivo` : '';
-        document.getElementById('progressText').textContent = `${ownedCount} / ${total} (${pct}%)${orderedText}`;
+        const orderedText = orderedCount > 0 ?  • ${orderedCount} in arrivo : '';
+        document.getElementById('progressText').textContent = ${ownedCount} / ${total} (${pct}%)${orderedText};
     }
 
+    // Avvio iniziale
+    renderSubTabs();
     render();
     loadFromCloud();
 </script>
